@@ -214,12 +214,12 @@ footer .fine{font-size:13px;color:var(--mut);line-height:1.65}
         <label><span class="lab">가동률 (%) <span class="t">정원 대비 실제 이용 비율</span></span><input type="number" id="rate" min="10" max="100" step="1" value="85"></label>
         <label><span class="lab">임금 수준 보정 (%) <span class="t">직종별 월급 가정치에 일괄 적용</span></span><input type="number" id="wageAdj" min="50" max="200" step="5" value="100"></label>
         <label><span class="lab">4대보험·퇴직 부담률 (%)</span><input type="number" id="burden" min="0" max="40" step="0.5" value="19"></label>
-        <label><span class="lab">기타 운영비율 (%) <span class="t">매출 대비 소모품·통신·보험·수선 등</span></span><input type="number" id="otherRate" min="0" max="40" step="1" value="8"></label>
-        <label><span class="lab">요양보호사 선생님 시급 (원)</span><input type="number" id="careHourly" min="0" step="100" value="13500"></label>
+        <label><span class="lab">기타 운영비율 (%) <span class="t">매출 대비 소모품·통신·보험·수선 등</span></span><input type="number" id="otherRate" min="0" max="40" step="1" value="6"></label>
+        <label><span class="lab">요양보호사 선생님 시급 (원)</span><input type="number" id="careHourly" min="0" step="100" value="12500"></label>
         <label><span class="lab">요양보호사 선생님 월급 (원) <span class="t">시설급여 근무 기준</span></span><input type="number" id="careMonthly" min="0" step="10000" value="2200000"></label>
         <label><span class="lab">방문간호 시급 (원)</span><input type="number" id="nurseHourly" min="0" step="100" value="20000"></label>
       </div>
-      <p class="mini" style="margin:10px 0 0">2026년 최저임금은 시간급 10,320원, 월 2,156,880원(월 209시간)입니다. 요양보호사 선생님 시급 기본값 13,500원은 2025년 장기요양실태조사의 재가급여 시간당 임금(13,817원)을 참고했습니다.</p>
+      <p class="mini" style="margin:10px 0 0">2026년 최저임금은 시간급 10,320원, 월 2,156,880원(월 209시간)입니다. 요양보호사 선생님 시급 기본값 12,500원은 급여비용에 반영된 인건비 수준(방문요양 법정 인건비 지출비율 87%)과 2025년 장기요양실태조사의 재가급여 시간당 임금(13,817원) 사이에서 잡은 가정치입니다. 실제 지급 시급에 맞춰 바꿔 주세요.</p>
     </details>
   </div>
 
@@ -460,7 +460,7 @@ const S = {
   visitsPerWeek:5, visitMin:180, bathKind:"atHome", nurseBand:"60+",
   daysPerWeek:5, hourBand:"8-10", socialDual:false, wageAdj:100,
   deposit:20000000, rent:1500000, build:30000000, car:0, etc:8000000,
-  rate:85, burden:19, otherRate:8, careHourly:13500, careMonthly:2200000, nurseHourly:20000
+  rate:85, burden:19, otherRate:6, careHourly:12500, careMonthly:2200000, nurseHourly:20000
 };
 const CHK = {};
 const KEY = "deulsalgi_diag_v1";
@@ -808,7 +808,7 @@ function renderOutput(){
       : [`가동률 ${S.rate}%: 정원 대비 실제 이용 비율입니다.`]),
     `인건비: 직종별 월급 가정치 × 임금 보정 ${S.wageAdj}% × 인원 × (1 + ${S.burden}%)로 계산했습니다. 부담률에는 4대보험 기관부담과 퇴직급여 충당을 포함했습니다. 시설장 보수도 인건비에 넣었습니다.`,
     `직종별 월급 가정치: 시설장 290만원, 사무국장 270만원, 사회복지사 240만원, 간호사 260만원, 간호조무사 230만원, 물리·작업치료사 240만원, 요양보호사 선생님 220만원, 사무원 220만원, 영양사 250만원, 조리원 210만원, 위생원·관리인·운전사 205만원, 계약의사 50만원입니다. 2025년 장기요양실태조사(시설급여 요양보호사 선생님 219.8만원, 사회복지사 236.9만원, 간호·간호조무사 220.5만원)를 참고한 가정치입니다.`,
-    `요양보호사 선생님 시급 ${won(S.careHourly)}: 2025년 장기요양실태조사 재가급여 시간당 임금 13,817원을 참고했습니다. 2026년 최저임금은 시간급 10,320원, 월 2,156,880원입니다.`,
+    `요양보호사 선생님 시급 ${won(S.careHourly)}: 급여비용에 반영된 인건비 수준(방문요양 법정 인건비 지출비율 87%)과 2025년 장기요양실태조사 재가급여 시간당 임금 13,817원 사이의 가정치입니다. 2026년 최저임금은 시간급 10,320원, 월 2,156,880원입니다.`,
     `기타 운영비 급여비용의 ${S.otherRate}%: 소모품·통신·보험·세무·수선·차량유지 등을 묶은 가정치입니다.`,
     `식사재료비·상급침실·이미용비는 비급여라 매출에서 뺐고, 그에 대응하는 식재료 원가도 비용에서 뺐습니다(상계).`,
     `야간·공휴일 가산, 송영·목욕 가산, 치매전담실 가산, 장기근속 장려금, 선임 요양보호사 선생님 수당은 넣지 않았습니다.`,
