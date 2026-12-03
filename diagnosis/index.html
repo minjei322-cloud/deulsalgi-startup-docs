@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>장기요양기관 창업 진단기 | 면적·인력·수가 계산 | 더불어살기</title>
+<meta name="description" content="노인장기요양기관 창업 전에 시설 면적과 인력 기준을 확인하고, 2026년 장기요양급여 수가로 예상 월 매출·순수익·투자 회수 기간을 계산해 보는 무료 진단기입니다. 로그인 없이 휴대폰과 PC에서 바로 사용합니다.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#17283a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="더불어살기">
+<meta property="og:title" content="장기요양기관 창업 진단기 | 더불어살기">
+<meta property="og:description" content="면적·인력 기준 판정과 2026년 수가 기준 예상 매출·순수익 계산을 한 화면에서. 설치신고·지정 신청 전 자가점검용 무료 도구입니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2317283a'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='%236bcfc3' font-family='sans-serif'%3E%EB%8D%94%3C/text%3E%3C/svg%3E">
+<style>
+:root{--ink:#111827;--mut:#4b5563;--line:#dde1e8;--bg:#f3f5f9;--card:#fff;--soft:#f7fafb;--navy:#17283a;--mint:#6bcfc3;--mint-d:#0b5f56;--ok:#067647;--warn:#b54708;--bad:#b42318;--blue:#1d4ed8;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--bg);font-size:16px;line-height:1.62;letter-spacing:-0.01em}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:20px 20px 16px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:clamp(21px,4.6vw,26px);margin:0;font-weight:800;line-height:1.32;letter-spacing:-0.02em}
+.sub{color:var(--mut);font-size:14.5px;margin-top:8px;line-height:1.6}
+.eyebrow{display:inline-block;font-size:12.5px;font-weight:800;color:var(--mint-d);background:#e8f6f3;border:1px solid #c9e9e3;border-radius:99px;padding:3px 10px;margin-bottom:10px;letter-spacing:0}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-bottom:1px solid var(--line);padding:10px 12px;box-shadow:0 2px 8px rgba(17,24,39,.05);backdrop-filter:blur(6px)}
+nav .tabs{max-width:960px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+nav button{min-height:46px;padding:8px 4px;font:inherit;font-size:14.5px;font-weight:800;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;line-height:1.25}
+nav button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+main{max-width:960px;margin:0 auto;padding:18px 16px 60px}
+section{display:none}
+section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 1px 3px rgba(17,24,39,.05)}
+.card>h2{font-size:17.5px;margin:0 0 4px;font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card>h2 .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;background:var(--navy);color:#fff;font-size:13px;flex:none}
+.card>p.hint{color:var(--mut);font-size:13.5px;margin:6px 0 14px}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.type{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:11px 12px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);min-height:62px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.type b{font-size:15.5px;font-weight:800;display:block}
+.type small{font-size:12.5px;color:var(--mut);line-height:1.35;display:block}
+.type.on{border-color:var(--navy);background:#f2f9f8;box-shadow:inset 0 0 0 1px var(--navy)}
+.type.on small{color:var(--mint-d)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14.5px;font-weight:700}
+label .lab{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+label .t{font-size:12.5px;font-weight:600;color:var(--mut);line-height:1.4}
+input,select{font:inherit;font-size:16px;padding:11px 13px;min-height:48px;border:1.5px solid #c4cad4;border-radius:12px;background:#fff;color:var(--ink);width:100%}
+input:focus,select:focus{outline:3px solid #bfd3ff;border-color:var(--blue)}
+input[type=number]{text-align:right}
+.unit{display:inline-flex;border:1.5px solid #c4cad4;border-radius:10px;overflow:hidden}
+.unit button{font:inherit;font-size:13.5px;font-weight:800;padding:4px 10px;border:0;background:#fff;cursor:pointer;color:var(--mut)}
+.unit button.on{background:var(--navy);color:#fff}
+.two{display:flex;gap:8px;align-items:stretch}
+.two input{flex:1 1 auto}
+.two select{flex:0 0 auto;width:auto}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chk{display:flex;flex-direction:row;align-items:flex-start;gap:10px;font-weight:600;font-size:14.5px;line-height:1.5;margin:9px 0}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:#0b5f56}
+button.p{min-height:52px;padding:13px 22px;font:inherit;font-size:17px;font-weight:800;border-radius:13px;background:var(--navy);color:#fff;border:0;cursor:pointer;box-shadow:0 3px 10px rgba(23,40,58,.2);width:100%}
+button.s{min-height:44px;padding:9px 15px;font:inherit;font-size:14.5px;font-weight:700;border-radius:10px;background:#fff;color:var(--ink);border:1.5px solid #c4cad4;cursor:pointer}
+button.k{min-height:44px;padding:9px 15px;font:inherit;font-size:14.5px;font-weight:800;border-radius:10px;background:#e8f6f3;color:var(--mint-d);border:1.5px solid #bfe4dd;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:9px 7px;text-align:left;vertical-align:top}
+th{font-size:12.5px;color:var(--mut);font-weight:700;background:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:0}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi .box{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:13px}
+.kpi .k{font-size:12.5px;color:var(--mut);font-weight:700;margin-bottom:3px}
+.kpi .v{font-size:21px;font-weight:800;letter-spacing:-0.02em;font-variant-numeric:tabular-nums}
+.kpi .v.sm{font-size:18px}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;padding:4px 11px;border-radius:99px;white-space:nowrap}
+.badge.ok{background:#e7f6ec;color:var(--ok);border:1px solid #bfe6cc}
+.badge.bad{background:#fdeceb;color:var(--bad);border:1px solid #f5c9c5}
+.badge.warn{background:#fff6e5;color:var(--warn);border:1px solid #f3d9a5}
+.note{background:var(--soft);border:1px solid var(--line);border-left:4px solid var(--mint);border-radius:10px;padding:12px 14px;font-size:13.5px;color:#374151;line-height:1.62;margin-top:12px}
+.note b{color:var(--ink)}
+.warnbox{background:#fff8e6;border:1px solid #f3d37a;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#6b4e00;margin-top:12px;line-height:1.6}
+.warnbox b{color:#6b4e00}
+details{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+details summary{cursor:pointer;font-weight:800;font-size:14.5px;color:var(--navy)}
+details[open] summary{margin-bottom:10px}
+details .grid{margin-top:6px}
+.mini{font-size:12.8px;color:var(--mut);line-height:1.6}
+ul.plain{margin:8px 0 0;padding-left:18px;font-size:14px;color:#374151;line-height:1.65}
+ul.plain li{margin:4px 0}
+footer{background:#fff;border-top:1px solid var(--line);padding:24px 16px 40px;margin-top:10px}
+footer p{margin:6px 0;font-size:14px;color:#374151}
+footer .fbrand{color:var(--navy);font-weight:800;font-size:16px}
+footer .flinks{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+footer .flinks a{display:inline-block;color:var(--mint-d);font-weight:800;text-decoration:none;border:1.5px solid #bfe4dd;background:#f2faf9;border-radius:10px;padding:9px 13px;font-size:14px}
+footer .fine{font-size:13px;color:var(--mut);line-height:1.65}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.srcon{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#eef2f6;font-size:12.5px;font-weight:700;color:var(--mut);margin-left:4px}
+#printArea{display:none}
+@media(max-width:560px){
+  nav .tabs{grid-template-columns:repeat(4,1fr)}
+  nav button{font-size:13px;min-height:44px}
+  .card{padding:15px;border-radius:14px}
+  th,td{padding:8px 5px;font-size:13.5px}
+  .kpi .v{font-size:19px}
+}
+@media print{
+  body{background:#fff}
+  body>*:not(#printArea){display:none!important}
+  #printArea{display:block!important;font-size:12px;color:#111827}
+  #printArea h1{font-size:18px;margin-bottom:4px}
+  #printArea h2{font-size:14px;margin:16px 0 6px;padding-bottom:4px;border-bottom:1.5px solid #111827}
+  #printArea table{font-size:11.5px}
+  #printArea th,#printArea td{padding:5px 4px;border-bottom:1px solid #ccc}
+  #printArea .pr-sub{font-size:11.5px;color:#444}
+  #printArea ul{margin:4px 0;padding-left:16px;font-size:11.5px}
+  @page{size:A4;margin:13mm}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="eyebrow">더불어살기 · 무료 자가진단</span>
+    <h1>장기요양기관 창업 진단기</h1>
+    <p class="sub">급여 종류와 건물 면적, 예상 정원을 넣으면 <b>법정 면적·인력 기준</b>과 <b>2026년 급여비용 기준 예상 매출·순수익</b>을 바로 계산합니다. 설치신고와 지정 신청 전에 스스로 점검하는 용도입니다.</p>
+  </div>
+</header>
+
+<nav>
+  <div class="tabs">
+    <button id="tab-in" class="on" data-tab="in">1. 조건 입력</button>
+    <button id="tab-out" data-tab="out">2. 진단 결과</button>
+    <button id="tab-chk" data-tab="chk">3. 자가점검</button>
+    <button id="tab-ref" data-tab="ref">4. 기준·출처</button>
+  </div>
+</nav>
+
+<main>
+<!-- ============ 1. 조건 입력 ============ -->
+<section id="s-in" class="on">
+  <div class="card">
+    <h2><span class="num">1</span>어떤 급여를 제공할 예정인가요</h2>
+    <p class="hint">급여 종류에 따라 적용되는 기준(별표 9 또는 별표 4)과 수가가 달라집니다.</p>
+    <div class="types" id="types"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2</span>건물과 정원</h2>
+    <p class="hint" id="areaHint">면적은 건축물대장 또는 임대차계약서에 적힌 값을 넣어 주세요. ㎡와 평을 서로 바꿔 넣을 수 있습니다.</p>
+    <div class="grid">
+      <label>
+        <span class="lab">지역 (시·도)
+          <span class="t">기준은 전국 공통이고, 농어촌 여부만 인력 기준에 영향을 줍니다.</span>
+        </span>
+        <select id="sido"></select>
+      </label>
+      <label>
+        <span class="lab" id="areaLabel">건물 면적</span>
+        <span class="two">
+          <input type="number" id="areaVal" inputmode="decimal" min="0" step="0.1" value="40">
+          <span class="unit"><button id="u-m2" class="on" type="button">㎡</button><button id="u-py" type="button">평</button></span>
+        </span>
+        <span class="t" id="areaConv">= 40.0㎡</span>
+      </label>
+      <label>
+        <span class="lab" id="capLabel">예상 정원 (명)</span>
+        <input type="number" id="capVal" inputmode="numeric" min="1" step="1" value="20">
+        <span class="t" id="capHint">정원은 설치신고서에 적는 인원입니다.</span>
+      </label>
+    </div>
+    <label class="chk" style="margin-top:14px"><input type="checkbox" id="rural"><span>농어촌지역(읍·면 지역)입니다 — 방문요양의 요양보호사 선생님 최소 인원이 5명으로 완화됩니다.</span></label>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">3</span>운영 조건</h2>
+    <p class="hint" id="opHint">방문 횟수와 시간은 실제 계약을 예상해 넣어 주세요.</p>
+    <div class="grid" id="opGrid">
+      <!-- type-specific, JS -->
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <label>
+        <span class="lab">대표자·시설장 자격
+          <span class="t">시설장 자격 요건 충족 여부를 판정합니다.</span>
+        </span>
+        <select id="qual"></select>
+      </label>
+      <label>
+        <span class="lab">급여 등급(예상 평균)
+          <span class="t">수가가 등급별로 다릅니다. 잘 모르면 3~5등급(시설) 또는 3등급(재가)으로 두세요.</span>
+        </span>
+        <select id="grade"></select>
+      </label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">4</span>돈 (임대·초기 투자)</h2>
+    <p class="hint">모르는 항목은 0으로 두어도 됩니다. 나중에 다시 넣고 계산할 수 있습니다.</p>
+    <div class="grid">
+      <label><span class="lab">임차 보증금 (원)</span><input type="number" id="deposit" inputmode="numeric" min="0" step="10000" value="20000000"></label>
+      <label><span class="lab">월 임대료 (원)</span><input type="number" id="rent" inputmode="numeric" min="0" step="10000" value="1500000"></label>
+      <label><span class="lab">인테리어·시설 공사비 (원)</span><input type="number" id="build" inputmode="numeric" min="0" step="100000" value="30000000"></label>
+      <label><span class="lab">차량 (원) <span class="t" id="carHint">이동목욕차량·송영차량 등</span></span><input type="number" id="car" inputmode="numeric" min="0" step="100000" value="0"></label>
+      <label><span class="lab">그 밖의 초기 비용 (원) <span class="t">간판·집기·인허가·보험·교육 등</span></span><input type="number" id="etc" inputmode="numeric" min="0" step="100000" value="8000000"></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">5</span>계산 가정 바꾸기 (선택)</h2>
+    <p class="hint">기본값은 공개된 통계와 고시를 참고한 가정치입니다. 필요하면 직접 바꾸세요.</p>
+    <details>
+      <summary>가정치 펼쳐 보기</summary>
+      <div class="grid" id="assumeGrid">
+        <label><span class="lab">가동률 (%) <span class="t">정원 대비 실제 이용 비율</span></span><input type="number" id="rate" min="10" max="100" step="1" value="85"></label>
+        <label><span class="lab">임금 수준 보정 (%) <span class="t">직종별 월급 가정치에 일괄 적용</span></span><input type="number" id="wageAdj" min="50" max="200" step="5" value="100"></label>
+        <label><span class="lab">4대보험·퇴직 부담률 (%)</span><input type="number" id="burden" min="0" max="40" step="0.5" value="19"></label>
+        <label><span class="lab">기타 운영비율 (%) <span class="t">매출 대비 소모품·통신·보험·수선 등</span></span><input type="number" id="otherRate" min="0" max="40" step="1" value="8"></label>
+        <label><span class="lab">요양보호사 선생님 시급 (원)</span><input type="number" id="careHourly" min="0" step="100" value="13500"></label>
+        <label><span class="lab">요양보호사 선생님 월급 (원) <span class="t">시설급여 근무 기준</span></span><input type="number" id="careMonthly" min="0" step="10000" value="2200000"></label>
+        <label><span class="lab">방문간호 시급 (원)</span><input type="number" id="nurseHourly" min="0" step="100" value="20000"></label>
+      </div>
+      <p class="mini" style="margin:10px 0 0">2026년 최저임금은 시간급 10,320원, 월 2,156,880원(월 209시간)입니다. 요양보호사 선생님 시급 기본값 13,500원은 2025년 장기요양실태조사의 재가급여 시간당 임금(13,817원)을 참고했습니다.</p>
+    </details>
+  </div>
+
+  <button class="p" id="go">진단 결과 보기</button>
+  <p class="mini" style="margin-top:10px">입력한 값은 이 브라우저에만 저장되며 어디로도 전송되지 않습니다.</p>
+</section>
+
+<!-- ============ 2. 진단 결과 ============ -->
+<section id="s-out">
+  <div class="card">
+    <h2><span class="num">✓</span>종합 진단 <span id="outType" class="badge" style="background:#eef2f6;color:#374151;border:1px solid var(--line)"></span></h2>
+    <div id="verdict" style="margin-top:8px"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">₩</span>예상 월 매출과 순수익</h2>
+    <p class="hint">2026년 장기요양급여 수가(보건복지부 고시) 기준입니다. 급여비용은 공단부담금과 본인부담금을 합한 금액입니다.</p>
+    <div class="kpi" id="kpi"></div>
+    <div class="tblwrap" style="margin-top:14px"><table id="tbRevenue"></table></div>
+    <div class="warnbox" id="ratioWarn" style="display:none"></div>
+    <div class="note" id="profitNote"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">㎡</span>면적 판정</h2>
+    <div class="tblwrap"><table id="tbArea"></table></div>
+    <div class="note" id="areaNote"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">人</span>인력 배치</h2>
+    <p class="hint">법정 최소 인원입니다. 실제 운영에서는 여기에 여유 인력을 더 둡니다.</p>
+    <div class="tblwrap"><table id="tbStaff"></table></div>
+    <div class="note" id="staffNote"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">↺</span>초기 투자와 회수 기간</h2>
+    <div class="tblwrap"><table id="tbInvest"></table></div>
+    <div class="note" id="paybackNote"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">!</span>손익분기</h2>
+    <div id="bep"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">≡</span>계산 근거와 가정</h2>
+    <ul class="plain" id="assumeList"></ul>
+  </div>
+
+  <div class="row">
+    <button class="p" id="print1" style="flex:1 1 220px">결과 인쇄 · PDF로 저장</button>
+    <button class="s" id="toChk">자가점검 이어서 하기</button>
+  </div>
+</section>
+
+<!-- ============ 3. 자가점검 ============ -->
+<section id="s-chk">
+  <div class="card">
+    <h2><span class="num">✓</span>개원 전 자가점검</h2>
+    <p class="hint">항목을 눌러 확인한 것을 표시해 두세요. 인쇄하면 체크 상태가 그대로 남습니다.</p>
+    <div id="chkSum" class="note" style="margin-top:0"></div>
+    <div id="chkBody"></div>
+  </div>
+  <div class="row">
+    <button class="p" id="print2" style="flex:1 1 220px">점검표 인쇄 · PDF로 저장</button>
+    <button class="s" id="chkReset">체크 모두 지우기</button>
+  </div>
+</section>
+
+<!-- ============ 4. 기준·출처 ============ -->
+<section id="s-ref">
+  <div class="card">
+    <h2><span class="num">1</span>적용 법령과 고시</h2>
+    <div class="tblwrap"><table id="tbLaw"></table></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">2</span>2026년 급여비용 (수가)</h2>
+    <p class="hint">장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시(보건복지부고시 제2025-247호, 2026.1.1. 시행 / 제2026-189호 개정)의 금액입니다.</p>
+    <div class="tblwrap"><table id="tbFee1"></table></div>
+    <p class="mini" style="margin:10px 0 0;font-weight:800">주야간보호 1일 급여비용 (원)</p>
+    <div class="tblwrap" style="margin-top:6px"><table id="tbFee2"></table></div>
+    <p class="mini" id="fee2note" style="margin:8px 0 0"></p>
+    <p class="mini" style="margin:14px 0 0;font-weight:800">2026년 재가급여 월 한도액 (원) — 복지용구 제외</p>
+    <div class="tblwrap" style="margin-top:6px"><table id="tbLimit"></table></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">3</span>면적·인력 기준 요약</h2>
+    <div class="tblwrap"><table id="tbStd"></table></div>
+    <div class="note">재가급여(방문요양·방문목욕·방문간호·주야간보호)는 「노인복지법 시행규칙」 별표 9, 시설급여(노인요양시설·노인요양공동생활가정)는 별표 4를 따릅니다(노인장기요양보험법 시행규칙 제23조제2항).</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="num">4</span>원문 확인 링크</h2>
+    <ul class="plain" id="links"></ul>
+    <div class="note" id="disc"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fbrand">더불어살기</p>
+    <p>노인장기요양기관 창업서류 작성교육 · 입지·시설 자문 · 개원 후 운영 지원</p>
+    <div class="flinks">
+      <a href="https://pf.kakao.com/_xbDbxaX/chat" target="_blank" rel="noopener">카카오 채널 1:1 문의</a>
+      <a href="https://minjei322-cloud.github.io/deulsalgi-startup-docs/" target="_blank" rel="noopener">창업서류 생성기</a>
+      <a href="https://minjei322-cloud.github.io/deulsalgi-accounting/" target="_blank" rel="noopener">수입·지출결의서 자동화</a>
+    </div>
+    <p class="fine">이 진단기는 법령과 고시에 적힌 기준, 공개된 수가로 계산한 <b>참고 자료</b>입니다. 실제 시설 기준의 판정과 지정 심사, 급여비용 지급은 관할 시·군·구와 국민건강보험공단의 확인과 심사에 따릅니다. 창업서류의 작성·점검·제출은 대표자 본인이 직접 하십니다.</p>
+    <p class="fine">입력한 값은 이 브라우저 안에만 저장되며 외부로 전송되지 않습니다.</p>
+    <p class="fine">© 더불어살기 · 문의 010-7407-5383 · minjei322@gmail.com</p>
+  </div>
+</footer>
+
+<div id="printArea"></div>
+
+<script>
+"use strict";
+/* =======================================================================
+   더불어살기 장기요양 창업 진단기
+   - 법령: 노인복지법 시행규칙 별표 4(노인의료복지시설), 별표 9(재가노인복지시설)
+   - 수가: 장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시
+           (보건복지부고시 제2025-247호 2026.1.1. 시행, 제2026-189호 개정)
+   ======================================================================= */
+const VERSION = "v1.0 · 2026-12-03";
+
+/* ---------- 수가 (2026.1.1. 시행) ---------- */
+const VISIT_FEE = [[30,17450],[60,25320],[90,34120],[120,43430],[150,50640],[180,57020],[210,63530],[240,70080]];
+const BATH_FEE  = {inCar:88990, atHome:80230, noCar:50100};
+const NURSE_FEE = {"15-30":42880,"30-60":53770,"60+":64690};
+const DAY_FEE = {
+  "3-6":  {1:41820,2:38720,3:35740,4:34120,5:32490,cog:32490},
+  "6-8":  {1:56060,2:51930,3:47940,4:46300,5:44650,cog:44650},
+  "8-10": {1:69730,2:64590,3:59640,4:58010,5:56360,cog:56360},
+  "10-13":{1:76820,2:71160,3:65750,4:64090,5:62460,cog:56360},
+  "13+":  {1:82370,2:76310,3:70500,4:68860,5:67240,cog:56360}
+};
+const NH_FEE = {"1":93070,"2":86340,"35":81540};       /* 2.1명당 1명 이상 배치 시 */
+const GH_FEE = {"1":74590,"2":69210,"35":63800};
+const LIMIT  = {"1":2512900,"2":2331200,"3":1528200,"4":1409700,"5":1208900,cog:676320};
+
+/* 법정 인건비 지출비율 (고시 제11조의2) */
+const LABOR_RATIO = {nursing:62.6, group:65.2, day:48.6, visitCare:87.0, visitBath:49.7, visitNurse:60.2};
+
+/* 직종별 월급 가정 (원) — 2025년 장기요양실태조사와 2026년 최저임금 참고 */
+const WAGE = {
+  head:2900000, office:2700000, social:2400000, nurse:2600000, nurseAide:2300000,
+  therapist:2400000, careWorker:2200000, clerk:2200000, nutrition:2500000,
+  cook:2100000, hygienist:2050000, manager:2050000, driver:2050000, doctor:500000
+};
+const WNAME = {
+  head:"시설장", office:"사무국장", social:"사회복지사", nurse:"간호사", nurseAide:"간호조무사",
+  therapist:"물리·작업치료사", careWorker:"요양보호사 선생님", clerk:"사무원", nutrition:"영양사",
+  cook:"조리원", hygienist:"위생원", manager:"관리인", driver:"보조원(운전사)", doctor:"계약의사(촉탁)"
+};
+
+const TYPES = {
+  visitCare:{name:"방문요양", kind:"재가", areaLabel:"사무실 전용면적", area:"시설전용면적 16.5㎡ 이상(별표 9 제1호가목)",
+    capLabel:"월 이용 수급자 수 (명)", capHint:"방문요양은 정원 대신 실제 이용할 수급자 수로 계산합니다."},
+  visitBath:{name:"방문목욕", kind:"재가", areaLabel:"사무실 전용면적", area:"시설전용면적 16.5㎡ 이상(별표 9 제1호가목)",
+    capLabel:"월 이용 수급자 수 (명)", capHint:"방문목욕은 정원 대신 실제 이용할 수급자 수로 계산합니다."},
+  visitNurse:{name:"방문간호", kind:"재가", areaLabel:"사무실 전용면적", area:"시설전용면적 16.5㎡ 이상(별표 9 제1호가목)",
+    capLabel:"월 이용 수급자 수 (명)", capHint:"방문간호는 정원 대신 실제 이용할 수급자 수로 계산합니다."},
+  day:{name:"주야간보호", kind:"재가", areaLabel:"시설 연면적", area:"연면적 90㎡ 이상 + 정원 5명 초과 1명당 6.6㎡(별표 9 제1호나목)",
+    capLabel:"이용 정원 (명)", capHint:"주야간보호는 설치신고서에 적는 이용정원으로 계산합니다."},
+  nursing:{name:"요양원 (노인요양시설)", kind:"시설", areaLabel:"건물 연면적", area:"정원 1명당 연면적 23.6㎡ 이상(별표 4 제1호가목)",
+    capLabel:"입소 정원 (명)", capHint:"노인요양시설은 입소정원 10명 이상이어야 합니다."},
+  group:{name:"노인요양공동생활가정", kind:"시설", areaLabel:"건물 연면적", area:"정원 1명당 연면적 20.5㎡ 이상(별표 4 제1호가목)",
+    capLabel:"입소 정원 (명)", capHint:"공동생활가정은 입소정원 5명 이상 9명 이하입니다."}
+};
+
+const QUALS = [
+  ["social","사회복지사 자격증"],
+  ["doctor","의료인(의사·한의사·치과의사)"],
+  ["nurse","간호사"],
+  ["nurseAide","간호조무사"],
+  ["therapist","물리치료사·작업치료사"],
+  ["pt1y","물리·작업치료사로 노인복지시설·장기요양기관 1년 이상 근무"],
+  ["cw5y","요양보호사 선생님으로 5년 이상 근무 + 보건복지부 고시 교육 이수"],
+  ["na5y","간호조무사로 5년 이상 근무 + 보건복지부 고시 교육 이수"],
+  ["none","아직 없음 / 미정"]
+];
+
+const SIDO = ["서울","부산","대구","인천","광주","대전","울산","세종","경기","강원","충북","충남","전북","전남","경북","경남","제주"];
+
+const CHECKLIST = [
+  ["계약 전 확인", [
+    "건축물대장의 용도가 노유자시설(노인복지시설)인지 확인했습니다. 근린생활시설·사무실 용도라면 용도변경이나 건축사 검토가 먼저 필요합니다.",
+    "임대차계약서에 '노인복지시설 용도로 사용'과 계약 종료 시 원상복구 범위를 적었습니다.",
+    "도면에서 기준 면적을 확인했습니다. 주야간보호는 시설 밖 복도·계단 면적이 연면적에서 빠집니다.",
+    "주차 의무대수(노유자시설은 시설면적 300㎡당 1대, 지자체 조례 우선)를 확인했습니다.",
+    "전기 용량, 급수·배수, 정화조 용량이 시설 규모에 맞는지 확인했습니다.",
+    "침실이나 이용 공간이 2층 이상이면 승객용 엘리베이터 또는 경사로를 확보했습니다."
+  ]],
+  ["건축·소방·설비", [
+    "관할 소방서와 소방시설 설치 기준을 사전 상담했습니다.",
+    "자동화재탐지설비, 비상구, 소화기 등 소방시설을 갖추고 완공검사를 받았습니다.",
+    "출입문 자동개폐장치와 비상시 자동 해제를 확인했습니다.",
+    "문턱 제거, 손잡이, 미끄럼 방지 바닥 등 이동 편의 설비를 갖췄습니다.",
+    "조리실 급배수·방충망·식기소독 설비를 갖췄거나 급식을 위탁했습니다.",
+    "세탁·건조 공간을 두었거나 전량 위탁 계약을 맺었습니다.",
+    "전기안전점검확인서를 받았습니다."
+  ]],
+  ["인력", [
+    "시설장이 법정 자격을 갖추었고, 1일 8시간·월 20일 이상 상근 근로계약을 맺었습니다.",
+    "진단 결과의 직종별 최소 인원을 채용 계획에 반영했습니다.",
+    "모든 종사자와 근로계약을 서면으로 맺고 4대보험 취득신고를 했습니다.",
+    "요양보호사 선생님 자격증과 보수교육 이수 내역을 확인했습니다.",
+    "대표자·시설장의 결격사유와 노인학대 관련 범죄경력 조회를 마쳤습니다."
+  ]],
+  ["행정 절차", [
+    "사업자등록(또는 법인 설립)을 마쳤습니다.",
+    "시·군·구에 설치신고를 했습니다. 재가노인복지시설은 노인복지법 제39조, 노인의료복지시설은 제35조입니다.",
+    "장기요양기관 지정신청서에 일반현황·인력현황·시설현황, 사업계획서, 운영규정을 첨부해 제출했습니다.",
+    "지정 심사위원회 심사를 거쳐 지정서를 받고 기관기호를 부여받았습니다.",
+    "입소비용·이용료를 받는다면 비용수납 신고를 했습니다.",
+    "지정 유효기간 6년과 갱신 신청 시기(만료 90일 전)를 달력에 적었습니다."
+  ]],
+  ["개원 후", [
+    "급여제공기록지를 매일 작성하고 보관합니다.",
+    "매월 급여비용을 기한 안에 청구합니다.",
+    "인건비 지출내역을 매월 공단에 제출합니다(고시 제11조의3).",
+    "배상책임보험에 가입했습니다.",
+    "수급자 개인정보 보관·파기 기준을 정했습니다.",
+    "시설·인력 변경이 생기면 변경신고를 합니다."
+  ]]
+];
+
+/* ---------- 상태 ---------- */
+const S = {
+  type:"visitCare", sido:"경기", rural:false, areaM2:40, unit:"m2",
+  cap:20, qual:"social", grade:"3",
+  visitsPerWeek:5, visitMin:180, bathKind:"atHome", nurseBand:"60+",
+  daysPerWeek:5, hourBand:"8-10", socialDual:false, wageAdj:100,
+  deposit:20000000, rent:1500000, build:30000000, car:0, etc:8000000,
+  rate:85, burden:19, otherRate:8, careHourly:13500, careMonthly:2200000, nurseHourly:20000
+};
+const CHK = {};
+const KEY = "deulsalgi_diag_v1";
+
+const $ = id => document.getElementById(id);
+const fmt = n => (Math.round(n)).toLocaleString("ko-KR");
+const won = n => fmt(n) + "원";
+const num = v => { const x = Number(String(v).replace(/[^0-9.\-]/g,"")); return isFinite(x)?x:0; };
+const WEEKS = 365/12/7;      /* 4.3452 */
+const DAYS  = 365/12;        /* 30.4167 */
+
+/* ---------- 공통 계산 ---------- */
+function areaNeed(t, cap){
+  switch(t){
+    case "visitCare": case "visitBath": case "visitNurse": return 16.5;
+    case "day": return 90 + Math.max(0, cap-5) * 6.6;
+    case "nursing": return cap * 23.6;
+    case "group": return cap * 20.5;
+  }
+  return 0;
+}
+function areaMaxCap(t, area){
+  switch(t){
+    case "visitCare": case "visitBath": case "visitNurse": return null;
+    case "day": return area >= 90 ? Math.floor((area-90)/6.6) + 5 : 0;
+    case "nursing": return Math.floor(area/23.6);
+    case "group": return Math.min(9, Math.floor(area/20.5));
+  }
+  return null;
+}
+
+/* 방문형: 1인당 월 급여비용(월 한도액 적용 전) */
+function perPersonFee(t){
+  if(t==="visitCare"){
+    const f = VISIT_FEE.find(x=>x[0]===S.visitMin) || VISIT_FEE[5];
+    return S.visitsPerWeek * WEEKS * f[1];
+  }
+  if(t==="visitBath"){
+    const f = BATH_FEE[S.bathKind] || BATH_FEE.atHome;
+    return S.visitsPerWeek * WEEKS * f;
+  }
+  if(t==="visitNurse"){
+    const f = NURSE_FEE[S.nurseBand] || NURSE_FEE["60+"];
+    return S.visitsPerWeek * WEEKS * f;
+  }
+  return 0;
+}
+
+function revenue(){
+  const t = S.type, cap = Math.max(1, Math.round(S.cap));
+  const out = {t, cap, lines:[], total:0, perPerson:0, capped:false, unitFee:0, unitLabel:""};
+  if(t==="visitCare" || t==="visitBath" || t==="visitNurse"){
+    let per = perPersonFee(t);
+    const limit = LIMIT[S.grade] || LIMIT["3"];
+    out.capped = per > limit;
+    if(out.capped) per = limit;
+    out.perPerson = per;
+    out.total = per * cap;
+    out.unitFee = Math.round(per / (S.visitsPerWeek*WEEKS));
+    out.unitLabel = "방문 1회 평균(월 한도 적용 후)";
+    out.lines.push(["수급자 1명당 월 급여비용", won(per), `주 ${S.visitsPerWeek}회 × ${WEEKS.toFixed(3)}주 × 회당 수가${out.capped?" → 월 한도액 적용":""}`]);
+    out.lines.push([`월 이용 수급자 ${cap}명`, won(out.total), `${won(per)} × ${cap}명`]);
+  } else if(t==="day"){
+    const fee = (DAY_FEE[S.hourBand]||DAY_FEE["8-10"])[S.grade] || (DAY_FEE[S.hourBand]||DAY_FEE["8-10"])["3"];
+    const usePerMonth = S.daysPerWeek * WEEKS;
+    const limit = LIMIT[S.grade] || LIMIT["3"];
+    let per = usePerMonth * fee;
+    out.capped = per > limit;
+    if(out.capped) per = limit;
+    const avg = cap * (S.rate/100);
+    out.unitFee = fee;
+    out.unitLabel = `1일 급여비용(${S.hourBand==="3-6"?"3~6시간":S.hourBand==="6-8"?"6~8시간":S.hourBand==="8-10"?"8~10시간":S.hourBand==="10-13"?"10~13시간":"13시간 초과"} 구간)`;
+    out.perPerson = per;
+    out.total = per * avg;
+    out.lines.push(["1일 급여비용", won(fee), out.unitLabel]);
+    out.lines.push(["월 이용일수", usePerMonth.toFixed(1)+"일", `주 ${S.daysPerWeek}일 × ${WEEKS.toFixed(3)}주`]);
+    out.lines.push(["월 평균 이용자", avg.toFixed(1)+"명", `정원 ${cap}명 × 가동률 ${S.rate}%`]);
+    out.lines.push(["수급자 1명당 월 급여비용", won(per), `${usePerMonth.toFixed(1)}일 × ${won(fee)}${out.capped?" → 월 한도액 적용":""}`]);
+    out.lines.push(["월 급여비용 합계", won(out.total), `${won(per)} × ${avg.toFixed(1)}명`]);
+  } else {
+    const fee = t==="nursing" ? (NH_FEE[S.grade]||NH_FEE["35"]) : (GH_FEE[S.grade]||GH_FEE["35"]);
+    const avg = cap * (S.rate/100);
+    const per = DAYS * fee;
+    out.unitFee = fee;
+    out.unitLabel = "1일 급여비용";
+    out.perPerson = per;
+    out.total = per * avg;
+    out.lines.push(["1일 급여비용", won(fee), t==="nursing" ? "노인요양시설(요양보호사 선생님 2.1명당 1명 이상 배치 기준)" : "노인요양공동생활가정"]);
+    out.lines.push(["월 일수", DAYS.toFixed(1)+"일", "365일 ÷ 12개월"]);
+    out.lines.push(["월 평균 입소자", avg.toFixed(1)+"명", `정원 ${cap}명 × 가동률 ${S.rate}%`]);
+    out.lines.push(["월 급여비용 합계", won(out.total), `${DAYS.toFixed(1)}일 × ${won(fee)} × ${avg.toFixed(1)}명`]);
+  }
+  return out;
+}
+
+/* ---------- 인력 ---------- */
+function staffList(){
+  const t = S.type, N = Math.max(1, Math.round(S.cap)), list = [];
+  const R = (x) => Math.max(1, Math.round(x));
+  if(t==="visitCare"){
+    list.push({l:"시설장", c:1, w:"head", b:"1명(상근, 1일 8시간·월 20일 이상) — 별표 9 제4호가목·나목"});
+    if(N>=15) list.push({l:"사회복지사", c:1, w:"social", b:"수급자 15명 이상일 때 1명 — 별표 9 제4호가목"});
+    list.push({l:"요양보호사 선생님", c:S.rural?5:15, w:null, b:`방문요양 ${S.rural?"농어촌 5명":"15명"} 이상(법정 최소). 실제로는 방문 시간에 맞춰 시간제로 채용합니다.`});
+    if(S.socialDual && N>=15) list.push({l:"사회복지사(시설장 겸직)", c:0, w:null, b:"시설장이 사회복지사 자격으로 겸직하는 것으로 계산했습니다. 방문요양은 별표 9 제4호라목의 겸직 제한 대상이 아닙니다."});
+  } else if(t==="visitBath"){
+    list.push({l:"시설장", c:1, w:"head", b:"1명(상근) — 별표 9 제4호가목"});
+    list.push({l:"요양보호사 선생님", c:2, w:null, b:"2명 이상(방문 1회 2인 1조) — 별표 9 제4호가목"});
+  } else if(t==="visitNurse"){
+    list.push({l:"시설장", c:1, w:"nurse", b:"간호업무경력 2년 이상 간호사로서 상근 — 별표 9 제3호·제4호나목"});
+    list.push({l:"간호사", c:1, w:null, b:"1명 이상(방문간호 제공 인력) — 별표 9 제4호가목"});
+  } else if(t==="day"){
+    list.push({l:"시설장", c:1, w:"head", b:"1명(상근) — 별표 9 제4호가목·나목"});
+    if(N>=10) list.push({l:"사회복지사", c:1, w:"social", b:"이용자 10명 이상일 때 1명 이상"});
+    list.push({l:"간호사·간호조무사 또는 물리·작업치료사", c:1, w:"nurseAide", b:"이 중 1명 이상(이용자 10명 미만도 필요)"});
+    list.push({l:"요양보호사 선생님", c:R(N/7), w:null, b:"이용자 7명당 1명 이상(치매전담실 4명당 1명)"});
+    if(N>=25) list.push({l:"사무원", c:1, w:"clerk", b:"이용자 25명 이상일 때 1명"});
+    list.push({l:"조리원", c:1, w:"cook", b:"1명(급식 위탁 시 두지 않을 수 있음)"});
+    if(N>=10) list.push({l:"보조원(운전사)", c:1, w:"driver", b:"송영을 직접 하면 1명(이용자 10명 이상)"});
+  } else if(t==="nursing"){
+    list.push({l:"시설장", c:1, w:"head", b:"1명(사회복지사 또는 의료인 자격) — 별표 4 제5호"});
+    if(N>=50) list.push({l:"사무국장", c:1, w:"office", b:"입소자 50명 이상일 때 1명"});
+    if(N>=30) list.push({l:"사회복지사", c:1+Math.floor(Math.max(0,N-100)/100), w:"social", b:"1명(입소자 100명 초과마다 1명 추가)"});
+    else list.push({l:"사무국장·사회복지사", c:1, w:"social", b:"입소자 30명 미만은 두 직종을 합쳐 1명"});
+    list.push({l:"의사 또는 계약의사", c:1, w:"doctor", b:"1명 이상(의료기관 협약 시 두지 않을 수 있음)"});
+    list.push({l:"간호사 또는 간호조무사", c:R(N/25), w:"nurseAide", b:"입소자 25명당 1명"});
+    if(N>=30) list.push({l:"물리치료사·작업치료사", c:1+Math.floor(Math.max(0,N-100)/100), w:"therapist", b:"1명(입소자 100명 초과마다 1명 추가)"});
+    list.push({l:"요양보호사 선생님", c:R(N/2.1), w:"careWorker", b:"입소자 2.1명당 1명(치매전담실 2명당 1명)"});
+    if(N>=50) list.push({l:"사무원", c:1, w:"clerk", b:"입소자 50명 이상일 때 1명"});
+    if(N>=50) list.push({l:"영양사", c:1, w:"nutrition", b:"1회 급식인원 50명 이상일 때 1명(위탁 시 면제)"});
+    list.push({l:"조리원", c:R(N/25), w:"cook", b:"입소자 25명당 1명(위탁 시 면제)"});
+    if(N>=30) list.push({l:"위생원", c:1+Math.floor(Math.max(0,N-100)/100), w:"hygienist", b:"1명(입소자 100명 초과마다 1명 추가, 세탁 위탁 시 면제)"});
+    if(N>=50) list.push({l:"관리인", c:1, w:"manager", b:"입소자 50명 이상일 때 1명"});
+  } else {
+    list.push({l:"시설장(사무국장·사회복지사 겸)", c:1, w:"head", b:"세 직종을 합쳐 1명 — 별표 4 제6호"});
+    list.push({l:"간호사 또는 간호조무사", c:1, w:"nurseAide", b:"1명"});
+    list.push({l:"요양보호사 선생님", c:R(N/3), w:"careWorker", b:"입소자 3명당 1명(치매전담형 2.5명당 1명)"});
+  }
+  return list;
+}
+
+/* ---------- 인건비 ---------- */
+function labor(){
+  const t = S.type, N = Math.max(1, Math.round(S.cap));
+  const burden = 1 + S.burden/100;
+  const lines = [];
+  let total = 0;
+
+  if(t==="visitCare" || t==="visitBath" || t==="visitNurse"){
+    const visits = N * S.visitsPerWeek * WEEKS;
+    /* 방문 시간: 요양보호사 선생님 */
+    if(t==="visitCare" || t==="visitBath"){
+      const hoursPerVisit = t==="visitCare" ? S.visitMin/60 : 1;
+      const heads = t==="visitBath" ? 2 : 1;
+      const h = visits * hoursPerVisit * heads;
+      const cost = h * S.careHourly * burden;
+      total += cost;
+      lines.push({n:`요양보호사 선생님 방문 인건비`, c:cost, d:`월 ${fmt(visits)}회 × ${hoursPerVisit}시간${heads>1?" × 2명":""} = ${fmt(h)}시간 × 시급 ${won(S.careHourly)} × (1+${S.burden}%)`});
+      lines.push({n:`(방문 시간 환산 인원)`, c:0, d:`월 ${fmt(h)}시간 ÷ 209시간 ≈ ${(h/209).toFixed(1)}명 상당`});
+    } else {
+      const hoursPerVisit = S.nurseBand==="15-30"?0.5:S.nurseBand==="30-60"?0.75:1;
+      const h = visits * hoursPerVisit;
+      const cost = h * S.nurseHourly * burden;
+      total += cost;
+      lines.push({n:`간호사 방문 인건비`, c:cost, d:`월 ${fmt(visits)}회 × ${hoursPerVisit}시간 = ${fmt(h)}시간 × 시급 ${won(S.nurseHourly)} × (1+${S.burden}%)`});
+    }
+    const dual = (t==="visitCare" && S.socialDual && N>=15);
+    const fixed = [["시설장",1,t==="visitNurse"?"nurse":"head"],["사회복지사",(t==="visitCare"&&N>=15&&!dual)?1:0,"social"]];
+    fixed.forEach(([nm,c,w])=>{
+      if(!c) return;
+      const cost = wageOf(w)*burden*c;
+      total += cost;
+      lines.push({n:nm, c:cost, d:`월급 ${won(wageOf(w))} × ${c}명 × 1.${String(Math.round(S.burden*10)).padStart(2,"0")}`});
+    });
+  } else {
+    staffList().forEach(s=>{
+      if(!s.w) return;
+      const cost = wageOf(s.w)*burden*s.c;
+      total += cost;
+      lines.push({n:s.l, c:cost, d:`월급 ${won(wageOf(s.w))} × ${s.c}명 × (1+${S.burden}%)`});
+    });
+    if(S.type==="day"){
+      /* 요양보호사 선생님: 월급 기준 */
+      const cnt = Math.max(1, Math.round(N/7));
+      const cost = wageOf("careWorker")*burden*cnt;
+      total += cost;
+      lines.push({n:"요양보호사 선생님", c:cost, d:`월급 ${won(wageOf("careWorker"))} × ${cnt}명 × (1+${S.burden}%)`});
+    }
+  }
+  return {lines, total};
+}
+
+function wageOf(k){
+  const base = (k==="careWorker") ? S.careMonthly : WAGE[k];
+  return Math.round(base * (S.wageAdj/100));
+}
+
+/* ---------- 자격 판정 ---------- */
+function qualOK(){
+  const q = S.qual, t = S.type;
+  if(t==="visitNurse") return q==="nurse";
+  if(t==="nursing"||t==="group") return q==="social"||q==="doctor"||q==="nurse";
+  return ["social","doctor","nurse","pt1y","cw5y","na5y"].includes(q);
+}
+function qualText(){
+  const q = S.qual, t = S.type;
+  if(t==="visitNurse") return "방문간호 시설장은 간호업무경력 2년 이상 간호사로서 상근해야 합니다(별표 9 제3호).";
+  if(t==="nursing"||t==="group") return "노인요양시설·공동생활가정의 시설장은 사회복지사 또는 의료인이어야 합니다(별표 4 제5호).";
+  return "방문요양·방문목욕·주야간보호의 시설장은 사회복지사, 의료인, 물리·작업치료사 1년 이상 경력자, 요양보호사 선생님 5년 이상 경력 후 소정 교육 이수자, 간호조무사 5년 이상 경력 후 소정 교육 이수자 중 하나여야 합니다(별표 9 제3호).";
+}
+
+/* ---------- 종합 계산 ---------- */
+function calc(){
+  const t = S.type, cap = Math.max(1, Math.round(S.cap)), area = S.areaM2;
+  const rv = revenue();
+  const lb = labor();
+  const other = rv.total * S.otherRate/100;
+  const profit = rv.total - lb.total - S.rent - other;
+  const invest = S.deposit + S.build + S.car + S.etc;
+  const payback = profit > 0 ? invest/profit : Infinity;
+  const investNoDep = invest - S.deposit;
+  const paybackNoDep = profit > 0 ? investNoDep/profit : Infinity;
+  const need = areaNeed(t, cap);
+  return {t, cap, area, rv, lb, other, profit, invest, payback, paybackNoDep, need,
+          areaOK: area >= need - 0.05, maxCap: areaMaxCap(t, area), laborRatio: rv.total? lb.total/rv.total*100 : 0};
+}
+
+/* ---------- 출력 ---------- */
+function verdict(c){
+  const t = S.type, T = TYPES[t];
+  const okArea = c.areaOK;
+  const okQual = qualOK();
+  const capLow = t==="nursing" ? c.cap < 10 : t==="group" ? (c.cap < 5) : false;
+  const capHigh = t==="group" ? c.cap > 9 : false;
+  let html = '<div class="kpi">';
+  html += box("면적 판정", okArea?'<span class="pos">충족</span>':'<span class="neg">미달</span>', okArea?`${c.area.toFixed(1)}㎡ ≥ 필요 ${c.need.toFixed(1)}㎡`:`필요 ${c.need.toFixed(1)}㎡, 입력 ${c.area.toFixed(1)}㎡ (${(c.need-c.area).toFixed(1)}㎡ 부족)`);
+  html += box("시설장 자격", okQual?'<span class="pos">충족</span>':'<span class="neg">확인 필요</span>', okQual?"선택한 자격으로 요건을 채웁니다.":"이 급여 종류의 시설장 자격 요건과 다릅니다.");
+  const p = c.profit;
+  html += box("예상 월 순수익", `<span class="${p>0?'pos':'neg'}">${won(p)}</span>`, "인건비·임대료·운영비 반영");
+  html += box("투자 회수", p>0 ? `<span class="pos">${c.payback.toFixed(1)}개월</span>` : '<span class="neg">계산 불가</span>', p>0?`초기 투자 ${won(c.invest)} 기준`:"순수익이 0 이하입니다");
+  html += '</div>';
+  let flags = [];
+  if(!okArea) flags.push("면적이 법정 기준에 미달합니다. 계약 전에 도면과 관할 시·군·구 확인이 필요합니다.");
+  if(!okQual) flags.push("시설장 자격 요건을 다시 확인해 주세요. " + qualText());
+  if(capLow) flags.push(t==="nursing" ? "노인요양시설은 입소정원 10명 이상이어야 합니다(별표 4 제1호가목)." : "노인요양공동생활가정은 입소정원 5명 이상이어야 합니다(별표 4 제1호가목).");
+  if(capHigh) flags.push("노인요양공동생활가정은 입소정원 9명 이하여야 합니다(별표 4 제1호가목).");
+  if(c.maxCap!==null && c.maxCap < c.cap) flags.push(`입력한 면적으로는 정원 ${c.maxCap}명까지 인정됩니다.`);
+  if(p<=0) flags.push("지금 조건에서는 월 순수익이 0 이하입니다. 정원·가동률·임대료를 바꿔 다시 계산해 보세요.");
+  if(flags.length){
+    html += '<div class="warnbox" style="margin-top:14px"><b>확인이 필요한 점</b><ul style="margin:6px 0 0;padding-left:18px">' + flags.map(f=>`<li>${f}</li>`).join("") + '</ul></div>';
+  } else {
+    html += '<div class="note" style="margin-top:14px"><b>면적과 자격은 기준을 채웁니다.</b> 다만 이 결과는 입력값과 공개된 기준으로 계산한 참고 자료입니다. 실제 판정은 관할 시·군·구의 확인과 지정 심사에 따릅니다.</div>';
+  }
+  return html;
+}
+function box(k,v,sub){ return `<div class="box"><div class="k">${k}</div><div class="v sm">${v}</div><div class="mini" style="margin-top:4px">${sub}</div></div>`; }
+
+function renderOutput(){
+  const c = calc();
+  const t = S.type, T = TYPES[t];
+  $("outType").textContent = T.name + " · " + T.kind + "급여";
+  $("verdict").innerHTML = verdict(c);
+
+  /* 매출 */
+  const share = (t==="nursing"||t==="group") ? 0.80 : 0.85;
+  const ins = c.rv.total * share, self = c.rv.total * (1-share);
+  $("kpi").innerHTML =
+    box("월 급여비용 (매출)", won(c.rv.total), "공단부담금 + 본인부담금") +
+    box("공단부담금", won(ins), `급여비용의 ${Math.round(share*100)}%`) +
+    box("본인부담금", won(self), `급여비용의 ${Math.round((1-share)*100)}% (감경 대상은 더 적음)`) +
+    box("월 순수익", `<span class="${c.profit>0?'pos':'neg'}">${won(c.profit)}</span>`, "인건비·임대료·기타 운영비 차감");
+
+  let rows = '<thead><tr><th>항목</th><th class="n">금액</th><th>산출 근거</th></tr></thead><tbody>';
+  c.rv.lines.forEach(l=>{ rows += `<tr><td>${l[0]}</td><td class="n">${l[1]}</td><td class="mini">${l[2]}</td></tr>`; });
+  rows += `<tr><td><b>월 급여비용 합계</b></td><td class="n"><b>${won(c.rv.total)}</b></td><td class="mini">위 항목의 합</td></tr>`;
+  rows += `<tr><td>인건비 (추정)</td><td class="n neg">-${won(c.lb.total)}</td><td class="mini">아래 인력 배치 표의 직종별 추정치 합</td></tr>`;
+  rows += `<tr><td>월 임대료</td><td class="n neg">-${won(S.rent)}</td><td class="mini">입력값</td></tr>`;
+  rows += `<tr><td>기타 운영비</td><td class="n neg">-${won(c.other)}</td><td class="mini">급여비용의 ${S.otherRate}% (소모품·통신·보험·수선·차량유지 등)</td></tr>`;
+  rows += `<tr><td><b>월 순수익</b></td><td class="n"><b class="${c.profit>0?'pos':'neg'}">${won(c.profit)}</b></td><td class="mini">급여비용 − 인건비 − 임대료 − 기타 운영비</td></tr>`;
+  rows += '</tbody>';
+  $("tbRevenue").innerHTML = rows;
+
+  /* 법정 인건비 지출비율 */
+  const key = t==="day"?"day":t;
+  const legal = LABOR_RATIO[key];
+  const w = $("ratioWarn");
+  if(legal && c.laborRatio < legal){
+    w.style.display = "block";
+    w.innerHTML = `<b>인건비 지출비율을 확인하세요.</b> 이 급여 종류의 법정 인건비 지출비율은 급여비용의 <b>${legal}%</b>입니다(고시 제11조의2). 지금 계산은 <b>${c.laborRatio.toFixed(1)}%</b>로 이보다 낮습니다. 실제로는 요양보호사 선생님 처우와 근무시간에 따라 인건비가 더 들어갑니다.`;
+  } else { w.style.display = "none"; }
+
+  $("profitNote").innerHTML = `순수익에는 <b>대표자 본인의 인건비, 세금, 대출 이자, 식재료비(비급여 수입과 상계되는 것으로 봄), 감가상각</b>이 들어 있지 않습니다. 월 한도액·수가·가산은 실제 수급자 등급과 이용일수에 따라 달라지므로, 이 금액은 규모를 가늠하는 참고치로 보세요.`;
+
+  /* 면적 */
+  let a = '<thead><tr><th>구분</th><th class="n">면적</th><th>비고</th></tr></thead><tbody>';
+  a += `<tr><td>필요 면적</td><td class="n"><b>${c.need.toFixed(1)}㎡</b> (${(c.need/3.3058).toFixed(1)}평)</td><td class="mini">${TYPES[t].area}</td></tr>`;
+  a += `<tr><td>입력 면적</td><td class="n">${c.area.toFixed(1)}㎡ (${(c.area/3.3058).toFixed(1)}평)</td><td class="mini">${TYPES[t].areaLabel}</td></tr>`;
+  a += `<tr><td>판정</td><td class="n">${c.areaOK?'<span class="badge ok">충족</span>':'<span class="badge bad">미달</span>'}</td><td class="mini">${c.areaOK?`${(c.area-c.need).toFixed(1)}㎡ 여유`:`${(c.need-c.area).toFixed(1)}㎡ 부족`}</td></tr>`;
+  if(c.maxCap!==null){
+    a += `<tr><td>이 면적의 최대 정원</td><td class="n">${c.maxCap}명</td><td class="mini">${t==="day"?"(연면적 − 90㎡) ÷ 6.6 + 5명":t==="nursing"?"연면적 ÷ 23.6㎡":"연면적 ÷ 20.5㎡ (최대 9명)"}</td></tr>`;
+  }
+  a += '</tbody>';
+  $("tbArea").innerHTML = a;
+
+  const notes = {
+    visitCare:"방문요양·방문목욕·방문간호는 사무실 전용면적 16.5㎡ 이상이면 됩니다. 사무실에는 통신설비와 집기·비품, 탈의 공간을 갖춰야 합니다(별표 9 제2호가목).",
+    day:"주야간보호는 연면적 90㎡에 정원 5명을 넘는 인원 1명당 6.6㎡를 더합니다. 보건복지부 사업안내 예시(정원 9명 → 90 + 4×6.6 = 116.4㎡)를 따른 계산입니다. 시설 밖 복도·계단은 연면적에서 빠집니다(법제처 24-0325, 2024.8.2.).",
+    nursing:"노인요양시설은 입소정원 10명 이상, 정원 1명당 연면적 23.6㎡ 이상입니다. 연면적에는 전유면적과 공용면적 지분, 주차장 의무설치면적이 들어가고 법정 기준을 넘는 주차장 면적은 빠집니다. 침실은 입소자 1명당 6.6㎡ 이상이어야 합니다.",
+    group:"노인요양공동생활가정은 정원 5명 이상 9명 이하, 정원 1명당 연면적 20.5㎡ 이상입니다. 침실은 입소자 1명당 6.6㎡ 이상입니다."
+  };
+  $("areaNote").textContent = notes[t] || notes.visitCare;
+
+  /* 인력 */
+  const st = staffList();
+  let s = '<thead><tr><th>직종</th><th class="n">인원</th><th>근거</th></tr></thead><tbody>';
+  st.forEach(x=>{ s += `<tr><td>${x.l}</td><td class="n">${x.c===0?"겸직":x.c+"명"}</td><td class="mini">${x.b}</td></tr>`; });
+  s += '</tbody>';
+  $("tbStaff").innerHTML = s;
+  $("staffNote").innerHTML = `인원 계산은 소수점 이하를 반올림하고, 0.5 미만이어도 기본 1명을 둡니다(고시 제48조). 시설장은 1일 8시간·월 20일 이상 상근이어야 하고, 주야간보호의 사회복지사·간호(조무)사·물리(작업)치료사·요양보호사 선생님은 다른 업무와 겸직할 수 없습니다(별표 9 제4호나목·라목). 모든 종사자는 설치·운영자와 근로계약을 맺어야 합니다.`;
+
+  /* 투자 */
+  let v = '<thead><tr><th>항목</th><th class="n">금액</th><th>비고</th></tr></thead><tbody>';
+  v += `<tr><td>보증금</td><td class="n">${won(S.deposit)}</td><td class="mini">계약 종료 시 돌려받는 돈</td></tr>`;
+  v += `<tr><td>인테리어·시설 공사</td><td class="n">${won(S.build)}</td><td class="mini">입력값</td></tr>`;
+  v += `<tr><td>차량</td><td class="n">${won(S.car)}</td><td class="mini">이동목욕차량·송영차량 등</td></tr>`;
+  v += `<tr><td>그 밖의 초기 비용</td><td class="n">${won(S.etc)}</td><td class="mini">간판·집기·인허가·보험·교육 등</td></tr>`;
+  v += `<tr><td><b>초기 투자 합계</b></td><td class="n"><b>${won(c.invest)}</b></td><td class="mini">보증금 포함</td></tr>`;
+  v += `<tr><td>보증금을 뺀 실투자</td><td class="n">${won(c.investNoDep)}</td><td class="mini">회수 대상 금액으로 보는 편이 실제에 가깝습니다</td></tr>`;
+  v += `<tr><td><b>투자 회수 기간</b></td><td class="n"><b>${c.profit>0?c.payback.toFixed(1)+"개월":"계산 불가"}</b></td><td class="mini">${c.profit>0?`초기 투자 ${won(c.invest)} ÷ 월 순수익 ${won(c.profit)}`:""}</td></tr>`;
+  v += `<tr><td>보증금 제외 회수 기간</td><td class="n">${c.profit>0?c.paybackNoDep.toFixed(1)+"개월":"계산 불가"}</td><td class="mini">${c.profit>0?`${won(c.investNoDep)} ÷ ${won(c.profit)}`:""}</td></tr>`;
+  v += '</tbody>';
+  $("tbInvest").innerHTML = v;
+  $("paybackNote").innerHTML = `회수 기간은 <b>개원 첫 달부터 정원이 모두 차고 순수익이 매달 같다</b>고 본 단순 계산입니다. 실제로는 수급자 모집에 3~6개월이 걸리고, 초기에는 인건비가 매출보다 먼저 나갑니다. 3개월치 운영비(인건비+임대료)를 별도로 준비해 두시길 권합니다.`;
+
+  /* 손익분기 */
+  $("bep").innerHTML = bepHtml(c);
+
+  /* 가정 */
+  const assume = [
+    `수가: 보건복지부 고시 제2025-247호(2026.1.1. 시행), 제2026-189호(2026.10.1. 개정)의 금액을 그대로 썼습니다.`,
+    `본인부담률: 재가급여 15%, 시설급여 20%(노인장기요양보험법 제40조, 시행령 제15조의8). 감경 대상자는 9%·6%이거나 면제입니다.`,
+    `월 환산: 1개월을 ${WEEKS.toFixed(3)}주(365÷12÷7), ${DAYS.toFixed(1)}일(365÷12)로 계산했습니다.`,
+    `가동률 ${S.rate}%: 정원 대비 실제 이용 비율입니다.`,
+    `인건비: 직종별 월급 가정치 × 임금 보정 ${S.wageAdj}% × 인원 × (1 + ${S.burden}%)로 계산했습니다. 부담률에는 4대보험 기관부담과 퇴직급여 충당을 포함했습니다.`,
+    `직종별 월급 가정치: 시설장 290만원, 사무국장 270만원, 사회복지사 240만원, 간호사 260만원, 간호조무사 230만원, 물리·작업치료사 240만원, 요양보호사 선생님 220만원, 사무원 220만원, 영양사 250만원, 조리원 210만원, 위생원·관리인·운전사 205만원, 계약의사 50만원입니다. 2025년 장기요양실태조사(시설급여 요양보호사 선생님 219.8만원, 사회복지사 236.9만원, 간호·간호조무사 220.5만원)를 참고한 가정치입니다.`,
+    `요양보호사 선생님 시급 ${won(S.careHourly)}: 2025년 장기요양실태조사 재가급여 시간당 임금 13,817원을 참고했습니다. 2026년 최저임금은 시간급 10,320원, 월 2,156,880원입니다.`,
+    `기타 운영비 급여비용의 ${S.otherRate}%: 소모품·통신·보험·세무·수선·차량유지 등을 묶은 가정치입니다.`,
+    `식사재료비·상급침실·이미용비는 비급여라 매출에서 뺐고, 그에 대응하는 식재료 원가도 비용에서 뺐습니다(상계).`,
+    `야간·공휴일 가산, 송영·목욕 가산, 치매전담실 가산, 장기근속 장려금, 선임 요양보호사 선생님 수당은 넣지 않았습니다.`,
+    `대표자 본인 인건비, 세금, 대출 이자, 감가상각은 비용에 넣지 않았습니다.`
+  ];
+  $("assumeList").innerHTML = assume.map(x=>`<li>${x}</li>`).join("");
+}
+
+function bepHtml(c){
+  const t = S.type, area = S.areaM2;
+  let lo=1, hi = t==="nursing"?80 : t==="group"?9 : t==="day"?60 : 120;
+  let found = null;
+  const keep = S.cap;
+  for(let n=lo;n<=hi;n++){
+    S.cap = n;
+    const need = areaNeed(t,n);
+    const maxC = areaMaxCap(t,area);
+    const okArea = area >= need - 0.05 && (maxC===null || n<=maxC);
+    const rv = revenue(), lb = labor();
+    const other = rv.total*S.otherRate/100;
+    const profit = rv.total - lb.total - S.rent - other;
+    if(profit>0 && okArea){ found = {n, profit, rv:rv.total}; break; }
+  }
+  S.cap = keep;
+  if(!found) return `<p class="mini">입력한 면적과 임대료 조건에서는 정원을 늘려도 월 순수익이 0을 넘지 않습니다. 임대료가 높거나 가동률·단가 가정이 낮은 경우입니다. 조건을 바꿔 다시 계산해 보세요.</p>`;
+  return `<p style="margin:0 0 6px"><b>${found.n}명</b>부터 월 순수익이 0을 넘습니다.</p>
+  <p class="mini" style="margin:0">그 지점의 예상 급여비용은 ${won(found.rv)}, 월 순수익은 ${won(found.profit)}입니다. 이 계산은 다른 조건을 그대로 두고 ${TYPES[t].capLabel.replace(" (명)","")}만 바꿔 찾은 값입니다.</p>`;
+}
+
+/* ---------- 입력 UI ---------- */
+function buildTypes(){
+  $("types").innerHTML = Object.entries(TYPES).map(([k,v])=>
+    `<button class="type${k===S.type?" on":""}" data-type="${k}"><b>${v.name}</b><small>${v.kind}급여 · ${v.area.split("(")[0].trim()}</small></button>`
+  ).join("");
+  $("types").querySelectorAll(".type").forEach(b=>{
+    b.onclick = ()=>{
+      S.type = b.dataset.type;
+      $("types").querySelectorAll(".type").forEach(x=>x.classList.toggle("on", x===b));
+      syncTypeUI();
+      save();
+    };
+  });
+}
+function buildSelects(){
+  $("sido").innerHTML = SIDO.map(s=>`<option${s===S.sido?" selected":""}>${s}</option>`).join("");
+  $("qual").innerHTML = QUALS.map(([v,l])=>`<option value="${v}"${v===S.qual?" selected":""}>${l}</option>`).join("");
+}
+
+function gradeOptions(){
+  const t = S.type;
+  if(t==="nursing"||t==="group") return [["1","1등급"],["2","2등급"],["35","3~5등급 (가장 흔함)"]];
+  if(t==="day") return [["1","1등급"],["2","2등급"],["3","3등급"],["4","4등급"],["5","5등급"],["cog","인지지원등급"]];
+  return [["1","1등급"],["2","2등급"],["3","3등급"],["4","4등급"],["5","5등급"],["cog","인지지원등급"]];
+}
+
+function opFields(){
+  const t = S.type;
+  if(t==="visitCare"){
+    return `
+    <label><span class="lab">수급자 1명당 주 방문 횟수</span>
+      <select id="vpw">${[1,2,3,4,5,6,7].map(n=>`<option value="${n}"${n===S.visitsPerWeek?" selected":""}>주 ${n}회</option>`).join("")}</select></label>
+    <label><span class="lab">방문 1회 시간</span>
+      <select id="vmin">${VISIT_FEE.map(([m,f])=>`<option value="${m}"${m===S.visitMin?" selected":""}>${m}분 (${fmt(f)}원)</option>`).join("")}</select></label>
+    <label class="chk" style="grid-column:1/-1"><input type="checkbox" id="dual"${S.socialDual?" checked":""}><span>시설장이 사회복지사 업무를 겸직합니다 — 수급자 15명 이상일 때 사회복지사 1명을 따로 두지 않고 계산합니다. 실제 겸직 인정 여부는 공단에 확인하세요.</span></label>`;
+  }
+  if(t==="visitBath"){
+    return `
+    <label><span class="lab">수급자 1명당 주 방문 횟수</span>
+      <select id="vpw">${[1,2,3,4,5].map(n=>`<option value="${n}"${n===S.visitsPerWeek?" selected":""}>주 ${n}회</option>`).join("")}</select></label>
+    <label><span class="lab">목욕 방식</span>
+      <select id="bathKind">
+        <option value="inCar"${S.bathKind==="inCar"?" selected":""}>이동목욕차량 안에서 목욕 (${fmt(BATH_FEE.inCar)}원)</option>
+        <option value="atHome"${S.bathKind==="atHome"?" selected":""}>차량으로 방문해 가정에서 목욕 (${fmt(BATH_FEE.atHome)}원)</option>
+        <option value="noCar"${S.bathKind==="noCar"?" selected":""}>차량 없이 방문 목욕 (${fmt(BATH_FEE.noCar)}원)</option>
+      </select></label>`;
+  }
+  if(t==="visitNurse"){
+    return `
+    <label><span class="lab">수급자 1명당 주 방문 횟수</span>
+      <select id="vpw">${[1,2,3,4,5].map(n=>`<option value="${n}"${n===S.visitsPerWeek?" selected":""}>주 ${n}회</option>`).join("")}</select></label>
+    <label><span class="lab">방문 1회 시간</span>
+      <select id="nurseBand">
+        <option value="15-30"${S.nurseBand==="15-30"?" selected":""}>15분 이상 30분 미만 (${fmt(NURSE_FEE["15-30"])}원)</option>
+        <option value="30-60"${S.nurseBand==="30-60"?" selected":""}>30분 이상 60분 미만 (${fmt(NURSE_FEE["30-60"])}원)</option>
+        <option value="60+"${S.nurseBand==="60+"?" selected":""}>60분 이상 (${fmt(NURSE_FEE["60+"])}원)</option>
+      </select></label>`;
+  }
+  if(t==="day"){
+    return `
+    <label><span class="lab">주 이용 일수</span>
+      <select id="dpw">${[3,4,5,6,7].map(n=>`<option value="${n}"${n===S.daysPerWeek?" selected":""}>주 ${n}일</option>`).join("")}</select></label>
+    <label><span class="lab">1일 이용 시간</span>
+      <select id="hourBand">
+        ${[["3-6","3시간 이상 6시간 미만"],["6-8","6시간 이상 8시간 미만"],["8-10","8시간 이상 10시간 미만"],["10-13","10시간 이상 13시간 이하"],["13+","13시간 초과"]]
+          .map(([v,l])=>`<option value="${v}"${v===S.hourBand?" selected":""}>${l}</option>`).join("")}
+      </select></label>`;
+  }
+  return `
+    <label><span class="lab">정원 대비 가동률 (%)</span><input type="number" id="rate2" min="10" max="100" step="1" value="${S.rate}"></label>
+    <label><span class="lab">1일 기준</span><input type="text" value="30.4일 (365÷12)" disabled style="background:#f3f4f6;color:#6b7280"></label>`;
+}
+
+function syncTypeUI(){
+  const t = S.type, T = TYPES[t];
+  $("areaLabel").textContent = T.areaLabel + " (㎡/평)";
+  $("areaHint").textContent = t==="nursing"
+    ? "노인요양시설은 전유면적과 공용면적 지분, 주차장 의무설치면적을 더한 연면적이 기준입니다. 건축물대장 연면적을 넣어 주세요."
+    : t==="day" || t==="group"
+      ? "임대차계약서의 전용면적과 시설이 쓰는 공간을 합한 연면적을 넣어 주세요. 시설 밖 복도·계단은 빠집니다."
+      : "사무실의 전용면적을 넣어 주세요. ㎡와 평을 서로 바꿔 넣을 수 있습니다.";
+  $("capLabel").textContent = T.capLabel;
+  $("capHint").textContent = T.capHint;
+  $("opHint").textContent = t==="visitCare" || t==="visitBath" || t==="visitNurse"
+    ? "방문 횟수와 시간은 실제 계약을 예상해 넣어 주세요. 월 한도액이 적용됩니다."
+    : "가동률과 이용 일수는 모집 상황을 반영해 조정해 보세요.";
+  $("carHint").textContent = t==="visitBath" ? "이동목욕차량(욕조·급탕기·물탱크·호스릴 구비 차량)" : t==="day" ? "송영차량" : "해당 없으면 0";
+  $("opGrid").innerHTML = opFields();
+  bindOp();
+  const g = $("grade");
+  const opts = gradeOptions();
+  const cur = opts.some(o=>o[0]===S.grade) ? S.grade : (t==="nursing"||t==="group" ? "35" : "3");
+  S.grade = cur;
+  g.innerHTML = opts.map(([v,l])=>`<option value="${v}"${v===cur?" selected":""}>${l}</option>`).join("");
+  /* 기본값: 급여 종류에 맞춰 차량·가동률 조정 */
+  if(t==="visitBath" && S.car===0) { S.car = 60000000; $("car").value = S.car; }
+  if(t!=="visitBath" && S.car===60000000) { S.car = 0; $("car").value = 0; }
+}
+
+function bindOp(){
+  const on = (id, ev, fn)=>{ const el=$(id); if(el) el.addEventListener(ev, fn); };
+  on("vpw","change",e=>{ S.visitsPerWeek = Number(e.target.value); renderOutput(); save(); });
+  on("vmin","change",e=>{ S.visitMin = Number(e.target.value); renderOutput(); save(); });
+  on("bathKind","change",e=>{ S.bathKind = e.target.value; renderOutput(); save(); });
+  on("nurseBand","change",e=>{ S.nurseBand = e.target.value; renderOutput(); save(); });
+  on("dpw","change",e=>{ S.daysPerWeek = Number(e.target.value); renderOutput(); save(); });
+  on("hourBand","change",e=>{ S.hourBand = e.target.value; renderOutput(); save(); });
+  on("rate2","input",e=>{ S.rate = clamp(num(e.target.value),10,100); $("rate").value = S.rate; renderOutput(); save(); });
+  on("dual","change",e=>{ S.socialDual = e.target.checked; renderOutput(); save(); });
+}
+
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+
+/* ---------- 면적 단위 ---------- */
+const PY = 3.305785;
+function areaToUnit(){
+  const v = S.unit==="m2" ? S.areaM2 : S.areaM2/PY;
+  $("areaVal").value = (Math.round(v*10)/10);
+  $("areaConv").textContent = S.unit==="m2"
+    ? `= ${(S.areaM2/PY).toFixed(1)}평`
+    : `= ${S.areaM2.toFixed(1)}㎡`;
+}
+function bindArea(){
+  $("areaVal").addEventListener("input", ()=>{
+    const v = num($("areaVal").value);
+    S.areaM2 = S.unit==="m2" ? v : v*PY;
+    $("areaConv").textContent = S.unit==="m2" ? `= ${(S.areaM2/PY).toFixed(1)}평` : `= ${S.areaM2.toFixed(1)}㎡`;
+    renderOutput(); save();
+  });
+  $("u-m2").onclick = ()=>{ S.unit="m2"; $("u-m2").classList.add("on"); $("u-py").classList.remove("on"); areaToUnit(); save(); };
+  $("u-py").onclick = ()=>{ S.unit="py"; $("u-py").classList.add("on"); $("u-m2").classList.remove("on"); areaToUnit(); save(); };
+}
+
+/* ---------- 자가점검 ---------- */
+function buildChecklist(){
+  let html = "";
+  CHECKLIST.forEach(([group, items], gi)=>{
+    html += `<h3 style="font-size:15.5px;margin:18px 0 4px;font-weight:800">${group}</h3>`;
+    items.forEach((txt, ii)=>{
+      const id = `c${gi}_${ii}`;
+      html += `<label class="chk"><input type="checkbox" id="${id}" data-k="${gi}-${ii}"${CHK[`${gi}-${ii}`]?" checked":""}><span>${txt}</span></label>`;
+    });
+  });
+  $("chkBody").innerHTML = html;
+  $("chkBody").querySelectorAll("input[type=checkbox]").forEach(cb=>{
+    cb.addEventListener("change", ()=>{
+      CHK[cb.dataset.k] = cb.checked;
+      updateChkSum();
+      save();
+    });
+  });
+  updateChkSum();
+}
+function chkTotals(){
+  let total=0, done=0;
+  CHECKLIST.forEach(([g,items],gi)=>items.forEach((t,ii)=>{ total++; if(CHK[`${gi}-${ii}`]) done++; }));
+  return {total, done};
+}
+function updateChkSum(){
+  const {total, done} = chkTotals();
+  const pct = Math.round(done/total*100);
+  $("chkSum").innerHTML = `<b>${done} / ${total} 항목 확인 (${pct}%)</b><div style="margin-top:8px;height:10px;background:#e7ebf0;border-radius:99px;overflow:hidden"><div style="width:${pct}%;height:100%;background:linear-gradient(90deg,#0b5f56,#6bcfc3)"></div></div>`;
+}
+
+/* ---------- 인쇄 ---------- */
+function buildPrint(){
+  const c = calc(), T = TYPES[S.type];
+  const st = staffList();
+  const {total, done} = chkTotals();
+  const share = (S.type==="nursing"||S.type==="group") ? 0.80 : 0.85;
+  const today = new Date();
+  const dstr = `${today.getFullYear()}년 ${today.getMonth()+1}월 ${today.getDate()}일`;
+  let h = `<h1>더불어살기 장기요양 창업 진단 결과</h1>`;
+  h += `<p class="pr-sub">${dstr} · ${T.name}(${T.kind}급여) · ${S.sido}${S.rural?" (농어촌)":""} · 법령·고시 기준 자가진단 참고자료</p>`;
+  h += `<h2>1. 조건</h2><ul>`;
+  h += `<li>${T.areaLabel}: ${c.area.toFixed(1)}㎡ (${(c.area/PY).toFixed(1)}평), ${T.capLabel.replace(" (명)","")}: ${c.cap}명, 가동률 ${S.rate}%</li>`;
+  h += `<li>월 임대료 ${won(S.rent)}, 보증금 ${won(S.deposit)}, 초기 투자 ${won(c.invest)}</li>`;
+  h += `<li>시설장 자격: ${QUALS.find(q=>q[0]===S.qual)[1]} → ${qualOK()?"요건 충족":"요건 확인 필요"}</li></ul>`;
+  h += `<h2>2. 면적 판정</h2><table><thead><tr><th>필요 면적</th><th>입력 면적</th><th>판정</th></tr></thead><tbody>`;
+  h += `<tr><td>${c.need.toFixed(1)}㎡</td><td>${c.area.toFixed(1)}㎡</td><td>${c.areaOK?"충족":"미달 ("+(c.need-c.area).toFixed(1)+"㎡ 부족)"}</td></tr></tbody></table>`;
+  h += `<p class="pr-sub">근거: ${T.area}</p>`;
+  h += `<h2>3. 인력 배치 (법정 최소)</h2><table><thead><tr><th>직종</th><th>인원</th><th>근거</th></tr></thead><tbody>`;
+  st.forEach(x=>{ h += `<tr><td>${x.l}</td><td>${x.c===0?"겸직":x.c+"명"}</td><td>${x.b}</td></tr>`; });
+  h += `</tbody></table>`;
+  h += `<h2>4. 예상 월 매출·순수익</h2><table><thead><tr><th>항목</th><th>금액</th><th>산출 근거</th></tr></thead><tbody>`;
+  c.rv.lines.forEach(l=>{ h += `<tr><td>${l[0]}</td><td>${l[1]}</td><td>${l[2]}</td></tr>`; });
+  h += `<tr><td><b>월 급여비용 합계</b></td><td><b>${won(c.rv.total)}</b></td><td>공단부담금 ${won(c.rv.total*share)} + 본인부담금 ${won(c.rv.total*(1-share))}</td></tr>`;
+  h += `<tr><td>인건비(추정)</td><td>-${won(c.lb.total)}</td><td>직종별 추정치 합</td></tr>`;
+  h += `<tr><td>월 임대료</td><td>-${won(S.rent)}</td><td></td></tr>`;
+  h += `<tr><td>기타 운영비</td><td>-${won(c.other)}</td><td>급여비용의 ${S.otherRate}%</td></tr>`;
+  h += `<tr><td><b>월 순수익</b></td><td><b>${won(c.profit)}</b></td><td>투자 회수 ${c.profit>0?c.payback.toFixed(1)+"개월":"계산 불가"}</td></tr>`;
+  h += `</tbody></table>`;
+  h += `<p class="pr-sub">2026년 장기요양급여 수가(보건복지부고시 제2025-247호, 제2026-189호) 기준. 본인 인건비·세금·이자·감가상각 제외.</p>`;
+  h += `<h2>5. 개원 전 자가점검 (${done}/${total})</h2>`;
+  CHECKLIST.forEach(([g, items], gi)=>{
+    h += `<p style="margin:8px 0 2px"><b>${g}</b></p><ul>`;
+    items.forEach((t, ii)=>{ h += `<li>${CHK[`${gi}-${ii}`]?"☑":"☐"} ${t}</li>`; });
+    h += `</ul>`;
+  });
+  h += `<h2>6. 안내</h2><p class="pr-sub">이 결과는 법령과 고시에 적힌 기준, 공개된 수가로 계산한 참고 자료입니다. 실제 시설 기준의 판정과 지정 심사, 급여비용 지급은 관할 시·군·구와 국민건강보험공단의 확인과 심사에 따릅니다. 창업서류의 작성·점검·제출은 대표자 본인이 직접 하십니다.</p>`;
+  h += `<p class="pr-sub">더불어살기 · 문의 010-7407-5383 · minjei322@gmail.com · 카카오 채널 pf.kakao.com/_xbDbxaX/chat</p>`;
+  $("printArea").innerHTML = h;
+  window.print();
+}
+
+/* ---------- 기준·출처 탭 ---------- */
+function buildRef(){
+  const law = [
+    ["노인복지법 시행규칙 별표 4","노인의료복지시설(노인요양시설·노인요양공동생활가정)의 시설기준 및 직원배치기준","2024.12.31. 개정, 2025.1.1. 시행"],
+    ["노인복지법 시행규칙 별표 9","재가노인복지시설(방문요양·방문목욕·방문간호·주야간보호)의 시설기준 및 직원배치기준","2021.6.30. 개정"],
+    ["노인장기요양보험법 시행규칙 제23조","장기요양기관 지정기준 — 재가급여는 별표 9, 시설급여는 별표 4","2025.2.28. 개정"],
+    ["노인복지법 제39조·제35조","재가노인복지시설·노인의료복지시설 설치신고","시행 2026.10.2."],
+    ["노인장기요양보험법 제31조","장기요양기관 지정 — 시·군·구 지정 심사위원회","—"],
+    ["장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시","2026년 수가, 월 한도액, 인건비 지출비율, 인원 계산 방법","고시 제2025-247호(2026.1.1. 시행) · 제2026-189호(2026.10.1. 개정)"],
+    ["최저임금법·고용노동부 고시","2026년 최저임금 시간급 10,320원, 월 2,156,880원","2026.1.1.~12.31."]
+  ];
+  $("tbLaw").innerHTML = '<thead><tr><th>근거</th><th>내용</th><th>시행·기준</th></tr></thead><tbody>' +
+    law.map(r=>`<tr><td><b>${r[0]}</b></td><td class="mini">${r[1]}</td><td class="mini">${r[2]}</td></tr>`).join("") + '</tbody>';
+
+  let f1 = '<thead><tr><th>구분</th><th class="n">급여비용</th><th>비고</th></tr></thead><tbody>';
+  VISIT_FEE.forEach(([m,f])=>{ f1 += `<tr><td>방문요양 ${m}분 이상</td><td class="n">${fmt(f)}원</td><td class="mini">방문 1회당</td></tr>`; });
+  f1 += `<tr><td>방문목욕 · 차량 안에서 목욕</td><td class="n">${fmt(BATH_FEE.inCar)}원</td><td class="mini">2명 이상이 60분 이상 제공 시 전액</td></tr>`;
+  f1 += `<tr><td>방문목욕 · 차량으로 방문해 가정에서</td><td class="n">${fmt(BATH_FEE.atHome)}원</td><td class="mini"></td></tr>`;
+  f1 += `<tr><td>방문목욕 · 차량 없이</td><td class="n">${fmt(BATH_FEE.noCar)}원</td><td class="mini"></td></tr>`;
+  f1 += `<tr><td>방문간호 15~30분 미만</td><td class="n">${fmt(NURSE_FEE["15-30"])}원</td><td class="mini">방문 1회당</td></tr>`;
+  f1 += `<tr><td>방문간호 30~60분 미만</td><td class="n">${fmt(NURSE_FEE["30-60"])}원</td><td class="mini"></td></tr>`;
+  f1 += `<tr><td>방문간호 60분 이상</td><td class="n">${fmt(NURSE_FEE["60+"])}원</td><td class="mini"></td></tr>`;
+  f1 += '</tbody>';
+  $("tbFee1").innerHTML = f1;
+
+  let f2 = '<thead><tr><th>등급</th><th class="n">3~6시간</th><th class="n">6~8시간</th><th class="n">8~10시간</th><th class="n">10~13시간</th><th class="n">13시간 초과</th></tr></thead><tbody>';
+  ["1","2","3","4","5","cog"].forEach(g=>{
+    f2 += `<tr><td>${g==="cog"?"인지지원":g+"등급"}</td>` + ["3-6","6-8","8-10","10-13","13+"].map(k=>`<td class="n">${fmt(DAY_FEE[k][g])}</td>`).join("") + '</tr>';
+  });
+  f2 += '</tbody>';
+  $("tbFee2").innerHTML = f2;
+  $("fee2note").innerHTML = "노인요양시설 1일 급여비용: 1등급 93,070원 / 2등급 86,340원 / 3~5등급 81,540원(요양보호사 선생님 2.1명당 1명 이상 배치 시). 2.1명당 1명 미만이면 88,520원 / 82,120원 / 77,540원입니다.<br>노인요양공동생활가정 1일 급여비용: 1등급 74,590원 / 2등급 69,210원 / 3~5등급 63,800원입니다.";
+
+  let L = '<thead><tr><th>등급</th><th class="n">재가급여 월 한도액</th><th>비고</th></tr></thead><tbody>';
+  [["1","1등급"],["2","2등급"],["3","3등급"],["4","4등급"],["5","5등급"],["cog","인지지원등급"]].forEach(([k,n])=>{
+    L += `<tr><td>${n}</td><td class="n">${fmt(LIMIT[k])}원</td><td class="mini">복지용구 제외</td></tr>`;
+  });
+  L += '</tbody>';
+  $("tbLimit").innerHTML = L;
+
+  const std = [
+    ["방문요양·방문목욕·방문간호","시설전용면적 16.5㎡ 이상","시설장 1명(상근) / 방문요양은 사회복지사 1명(수급자 15명 이상)·요양보호사 선생님 15명 이상(농어촌 5명) / 방문목욕은 요양보호사 선생님 2명 이상 + 이동목욕차량 / 방문간호는 간호사 1명 이상"],
+    ["주야간보호","연면적 90㎡ + 정원 5명 초과 1명당 6.6㎡","시설장 1명, 사회복지사 1명(10명 이상), 간호(조무)사·물리(작업)치료사 중 1명 이상, 요양보호사 선생님 7명당 1명, 조리원 1명, 사무원(25명 이상)·운전사(10명 이상)"],
+    ["노인요양시설","정원 10명 이상, 1명당 연면적 23.6㎡, 침실 1명당 6.6㎡","시설장 1명, 사무국장·사회복지사, 의사 또는 계약의사, 간호(조무)사 25명당 1명, 물리(작업)치료사, 요양보호사 선생님 2.1명당 1명(치매전담실 2명당 1명), 조리원 25명당 1명 등"],
+    ["노인요양공동생활가정","정원 5~9명, 1명당 연면적 20.5㎡, 침실 1명당 6.6㎡","시설장(사무국장·사회복지사 겸) 1명, 간호사 또는 간호조무사 1명, 요양보호사 선생님 3명당 1명(치매전담형 2.5명당 1명)"]
+  ];
+  $("tbStd").innerHTML = '<thead><tr><th>급여 종류</th><th>면적 기준</th><th>인력 기준(최소)</th></tr></thead><tbody>' +
+    std.map(r=>`<tr><td><b>${r[0]}</b></td><td class="mini">${r[1]}</td><td class="mini">${r[2]}</td></tr>`).join("") + '</tbody>';
+
+  $("links").innerHTML = [
+    ["노인복지법 시행규칙 (별표 4·9)","https://www.law.go.kr/법령/노인복지법시행규칙"],
+    ["장기요양급여 제공기준 및 급여비용 산정방법 등에 관한 고시","https://www.law.go.kr/행정규칙/장기요양급여제공기준및급여비용산정방법등에관한고시"],
+    ["노인장기요양보험법 시행규칙 (제23조)","https://www.law.go.kr/법령/노인장기요양보험법시행규칙"],
+    ["국민건강보험공단 노인장기요양보험 (월 한도액·급여비용)","https://www.longtermcare.or.kr"],
+    ["정부24 재가노인복지시설 설치신고","https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14600000126"],
+    ["정부24 노인의료복지시설 설치신고","https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14600000127"],
+    ["정부24 장기요양기관 지정","https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=13510000003"],
+    ["고용노동부 최저임금 (2026년 시간급 10,320원)","https://labor.moel.go.kr/minwonSysInfo/minwagesys.do"]
+  ].map(([t,u])=>`<li><a href="${u}" target="_blank" rel="noopener" style="color:#0b5f56;font-weight:700">${t}</a></li>`).join("");
+
+  $("disc").innerHTML = `이 도구는 <b>입지·시설 자문과 자가점검</b>을 돕는 참고 자료입니다. 법령·고시가 바뀌면 금액과 기준이 달라질 수 있으므로, 실제 설치신고와 지정 신청 전에 관할 시·군·구 담당 부서와 국민건강보험공단에 한 번 더 확인해 주세요. 창업서류의 작성·점검·제출은 대표자 본인이 직접 하십니다.`;
+}
+
+/* ---------- 저장 ---------- */
+function save(){
+  try{
+    const o = Object.assign({}, S);
+    localStorage.setItem(KEY, JSON.stringify({s:o, chk:CHK}));
+  }catch(e){}
+}
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY); if(!raw) return;
+    const v = JSON.parse(raw);
+    if(v && v.s && v.s.type && TYPES[v.s.type]){
+      Object.assign(S, v.s);
+      if(v.chk && typeof v.chk==="object") Object.assign(CHK, v.chk);
+    }
+  }catch(e){}
+}
+
+/* ---------- 화면 전환 ---------- */
+function show(tab){
+  ["in","out","chk","ref"].forEach(k=>{
+    $("s-"+k).classList.toggle("on", k===tab);
+    $("tab-"+k).classList.toggle("on", k===tab);
+  });
+  if(tab==="out") renderOutput();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* ---------- 초기화 ---------- */
+function init(){
+  load();
+  buildTypes();
+  buildSelects();
+  /* 폼 값 반영 */
+  $("areaVal").value = S.unit==="m2" ? S.areaM2 : (S.areaM2/PY);
+  $("capVal").value = S.cap;
+  $("rural").checked = !!S.rural;
+  $("deposit").value = S.deposit;
+  $("rent").value = S.rent;
+  $("build").value = S.build;
+  $("car").value = S.car;
+  $("etc").value = S.etc;
+  $("rate").value = S.rate;
+  $("burden").value = S.burden;
+  $("wageAdj").value = S.wageAdj;
+  $("otherRate").value = S.otherRate;
+  $("careHourly").value = S.careHourly;
+  $("careMonthly").value = S.careMonthly;
+  $("nurseHourly").value = S.nurseHourly;
+  if(S.unit==="py"){ $("u-py").classList.add("on"); $("u-m2").classList.remove("on"); }
+
+  bindArea();
+  syncTypeUI();
+  areaToUnit();
+
+  const bind = (id, key, fn)=>{
+    const el = $(id);
+    el.addEventListener("input", ()=>{
+      S[key] = fn ? fn(el.value) : num(el.value);
+      renderOutput(); save();
+    });
+    el.addEventListener("change", ()=>{ S[key] = fn ? fn(el.value) : num(el.value); renderOutput(); save(); });
+  };
+  bind("capVal","cap", v=>Math.max(1, Math.round(num(v))));
+  bind("deposit","deposit");
+  bind("rent","rent");
+  bind("build","build");
+  bind("car","car");
+  bind("etc","etc");
+  bind("rate","rate", v=>clamp(num(v),10,100));
+  bind("burden","burden", v=>clamp(num(v),0,40));
+  bind("wageAdj","wageAdj", v=>clamp(num(v),50,200));
+  bind("otherRate","otherRate", v=>clamp(num(v),0,40));
+  bind("careHourly","careHourly");
+  bind("careMonthly","careMonthly");
+  bind("nurseHourly","nurseHourly");
+
+  $("sido").addEventListener("change", e=>{ S.sido = e.target.value; save(); });
+  $("qual").addEventListener("change", e=>{ S.qual = e.target.value; renderOutput(); save(); });
+  $("grade").addEventListener("change", e=>{ S.grade = e.target.value; renderOutput(); save(); });
+  $("rural").addEventListener("change", e=>{ S.rural = e.target.checked; renderOutput(); save(); });
+
+  $("go").onclick = ()=>show("out");
+  $("toChk").onclick = ()=>show("chk");
+  $("print1").onclick = buildPrint;
+  $("print2").onclick = buildPrint;
+  $("chkReset").onclick = ()=>{
+    Object.keys(CHK).forEach(k=>delete CHK[k]);
+    buildChecklist(); save();
+  };
+  ["in","out","chk","ref"].forEach(k=>{ $("tab-"+k).onclick = ()=>show(k); });
+
+  document.querySelectorAll("details").forEach(d=>d.addEventListener("toggle", ()=>{ if(d.open) renderOutput(); }));
+
+  buildChecklist();
+  buildRef();
+  renderOutput();
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
